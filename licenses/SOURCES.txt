@@ -1,0 +1,14 @@
+Sources of the user-mode drivers in this package (built unmodified except for the patches named):
+
+Mesa (vulkan_radeon*, bc250d3d_radeonsi*, ps4gpu_gl*, amdgpu_wddm_radv_*):
+  RADV base:  https://github.com/D-Ogi/mesa-amdgpu-wddm  commit 3def8640bd3c88876bb0ad1603c19dac103c0f94
+  RadeonSI/GL: https://github.com/NarYuki/mesa-amdgpu-wddm commit 111d2238eb769932759cdaa30bd2829f10f076d5 (+ worktree patches)
+  Hosted RADV5: https://github.com/NarYuki/mesa-amdgpu-wddm ps4-radv5 commit d965c98c4d81e6a31d9b2aa25e5322b278637e85
+  plus windows/ps4gpu/umd/patches* of https://github.com/NarYuki/PS4-EDK2
+
+DXVK (amdgpu_wddm_dxvk*): https://github.com/NarYuki/dxvk commit 9a9a8872d6136193f49dcd06fce79323759aa022
+
+vkd3d-proton (amdgpu_wddm_vkd3d.dll), LGPL-2.1: https://github.com/D-Ogi/vkd3d-proton commit 7f3f0ce849328d5abd44801ca018d45e800ec022
+
+amdgpu-wddm UMD shell (amdgpu_wddm_d3d11*, amdgpu_wddm_d3d12, bc250d3d*):
+  https://github.com/NarYuki/amdgpu-wddm commit 8e638741ace48d00d5ab3b15025b721a62e9a179 (plus patches of windows/ps4gpu/umd)

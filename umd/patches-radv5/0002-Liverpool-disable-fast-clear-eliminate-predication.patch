@@ -1,0 +1,31 @@
+PS4 (Liverpool): turn off RADV fast-clear-eliminate predication.
+
+As in the community Linux ps4-mesa (patches/mesa/0001-ps4-liverpool-gladius.patch
+of blue0x1/PS4-Multiboot, from striker91n/ps4-flatpak-mesa and fail0verflow):
+FAST_CLEAR_ELIMINATE is no longer predicated on the image metadata on Liverpool;
+the eliminate always runs. PS4_FCE_PRED=1 restores the predicated path.
+
+diff --git a/src/amd/vulkan/meta/radv_meta_fast_clear.c b/src/amd/vulkan/meta/radv_meta_fast_clear.c
+--- a/src/amd/vulkan/meta/radv_meta_fast_clear.c
++++ b/src/amd/vulkan/meta/radv_meta_fast_clear.c
+@@ -6,6 +6,7 @@
+ 
+ #include <assert.h>
+ #include <stdbool.h>
++#include <stdlib.h>
+ 
+ #include "nir/radv_meta_nir.h"
+ #include "radv_cs.h"
+@@ -355,6 +356,12 @@
+    switch (op) {
+    case FAST_CLEAR_ELIMINATE:
+       pred_offset = image->fce_pred_offset;
++      /* PS4 (Liverpool): turn off fast-clear-eliminate predication as the community Linux ps4-mesa
++       * does (0001-ps4-liverpool-gladius.patch): the eliminate always runs instead of being
++       * predicated by the image metadata. PS4_FCE_PRED=1 restores upstream behaviour. */
++      if (pdev->info.family == CHIP_LIVERPOOL &&
++          !(getenv("PS4_FCE_PRED") && getenv("PS4_FCE_PRED")[0] == '1'))
++         pred_offset = 0;
+       break;
+    case FMASK_DECOMPRESS:
+       pred_offset = 0; /* FMASK_DECOMPRESS is never predicated. */
